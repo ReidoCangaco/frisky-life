@@ -245,6 +245,31 @@ async function deleteItem(store, id) {
     toast("Registro excluído");
   }
 }
+async function deleteAccount(id) {
+  let account = (await all("accounts")).find((x) => x.id === id);
+  if (!account) return;
+  let linkedTransaction = account.paidTransactionId
+    ? (await all("transactions")).find(
+        (transaction) => transaction.id === account.paidTransactionId,
+      )
+    : null;
+  let historyNotice = linkedTransaction
+    ? "\n\nA movimentação financeira associada será preservada no histórico."
+    : "\n\nO histórico financeiro não será alterado.";
+  if (
+    !confirm(
+      `Excluir a conta "${account.name}"?\n\nEsta ação não poderá ser desfeita.${historyNotice}`,
+    )
+  )
+    return;
+  await del("accounts", account.id);
+  await render();
+  toast(
+    linkedTransaction
+      ? "Conta excluída; histórico financeiro preservado."
+      : "Conta excluída.",
+  );
+}
 async function render() {
   let tx = await all("transactions"),
     accounts = await all("accounts"),
@@ -297,7 +322,7 @@ async function render() {
     ? accounts
         .map(
           (a) =>
-            `<div class="account-item"><div class="account-row"><div><div class="account-title">${esc(a.name)} ${a.paid ? '<span class="pill" style="color:var(--green)">Paga</span>' : '<span class="pill" style="color:var(--yellow)">Pendente</span>'}</div><div class="account-details">${esc(a.category || "")} · ${a.dueDate ? dateFmt(a.dueDate) : a.dueDay ? "Vencimento dia " + a.dueDay : "Sem vencimento"} ${a.notes ? "· " + esc(a.notes) : ""}</div></div><div style="display:flex;align-items:center;gap:10px"><b>${money(a.amount)}</b><button class="btn ${a.paid ? "btn-secondary" : "btn-primary"}" onclick="togglePaid(${JSON.stringify(a).replace(/"/g, "&quot;")})">${a.paid ? "Reabrir" : "Pagar"}</button><button class="btn btn-secondary" onclick="editAccount(${a.id})">✎</button></div></div></div>`,
+            `<div class="account-item"><div class="account-row"><div><div class="account-title">${esc(a.name)} ${a.paid ? '<span class="pill" style="color:var(--green)">Paga</span>' : '<span class="pill" style="color:var(--yellow)">Pendente</span>'}</div><div class="account-details">${esc(a.category || "")} · ${a.dueDate ? dateFmt(a.dueDate) : a.dueDay ? "Vencimento dia " + a.dueDay : "Sem vencimento"} ${a.notes ? "· " + esc(a.notes) : ""}</div></div><div style="display:flex;align-items:center;gap:10px"><b>${money(a.amount)}</b><button class="btn ${a.paid ? "btn-secondary" : "btn-primary"}" onclick="togglePaid(${JSON.stringify(a).replace(/"/g, "&quot;")})">${a.paid ? "Reabrir" : "Pagar"}</button><button class="btn btn-secondary" onclick="editAccount(${a.id})">✎</button><button class="btn btn-danger" title="Excluir conta" onclick="deleteAccount(${a.id})">×</button></div></div></div>`,
         )
         .join("")
     : '<div class="empty">Nenhuma conta cadastrada.</div>';
@@ -731,7 +756,9 @@ async function syncFinanceModule(tx) {
               (a.paid ? "Reabrir" : "Pagar") +
               '</button><button class="btn btn-secondary" onclick="editAccount(' +
               a.id +
-              ')">✎</button></div></div></div>'
+              ')">✎</button><button class="btn btn-danger" title="Excluir conta" onclick="deleteAccount(' +
+              a.id +
+              ')">×</button></div></div></div>'
             );
           })
           .join("")
