@@ -443,17 +443,6 @@ async function importBackup(e) {
   }
   e.target.value = "";
 }
-async function resetDemo() {
-  if (!confirm("Cadastrar as contas iniciais que combinamos?")) return;
-  let ac = await all("accounts");
-  if (ac.length) {
-    toast("Já existem contas cadastradas.");
-    return;
-  }
-  await initDefaults();
-  render();
-  toast("Contas iniciais cadastradas!");
-}
 async function clearAll() {
   if (
     !confirm(
@@ -478,7 +467,6 @@ document.getElementById("today").textContent = new Date().toLocaleDateString(
 (async () => {
   try {
     await openDB();
-    await initDefaults();
     await render();
     toast("Dados locais carregados ✓");
   } catch (e) {
