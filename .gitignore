@@ -1,0 +1,52 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores e ferramentas locais
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dependências e artefatos de build
+node_modules/
+dist/
+build/
+coverage/
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+*.temp
+*~
+
+# Backups e exportações locais
+backup/
+backups/
+exports/
+*.bak
+*.backup
+*.old
+*.orig
+
+# Dados locais e bancos de dados
+*.db
+*.sqlite
+*.sqlite3
+*.local
+data/
+dados/
+storage/
+
+# Configurações e credenciais sensíveis
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Arquivos pessoais
+private/
+privado/
+dados-pessoais/

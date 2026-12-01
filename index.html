@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FRISKY LIFE</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">ϟ</div>
+          <div>
+            <div class="brand-name">FRISKY LIFE</div>
+            <div class="brand-sub">ORGANIZANDO A VIDA</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <div class="nav-label">GERAL</div>
+          <button class="active" data-page="dashboard">
+            <span class="nav-icon">▦</span
+            ><span class="nav-text">Dashboard</span>
+          </button>
+          <button data-page="finance">
+            <span class="nav-icon">◈</span
+            ><span class="nav-text">Financeiro</span>
+          </button>
+          <button data-page="deliveries">
+            <span class="nav-icon">▰</span
+            ><span class="nav-text">Shopee Entregas</span>
+          </button>
+          <button data-page="printing">
+            <span class="nav-icon">▧</span
+            ><span class="nav-text">Impressão 3D</span>
+          </button>
+          <button data-page="maintenance">
+            <span class="nav-icon">⚒</span
+            ><span class="nav-text">Manutenção de Computadores</span>
+          </button>
+          <button data-page="accounts">
+            <span class="nav-icon">▤</span><span class="nav-text">Contas</span>
+          </button>
+          <div class="nav-label">VIDA</div>
+          <button data-page="habits">
+            <span class="nav-icon">✓</span
+            ><span class="nav-text">Rotina & Hábitos</span>
+          </button>
+          <button data-page="goals">
+            <span class="nav-icon">◎</span><span class="nav-text">Metas</span>
+          </button>
+          <button data-page="projects">
+            <span class="nav-icon">▣</span
+            ><span class="nav-text">Projetos</span>
+          </button>
+          <div class="nav-label">SISTEMA</div>
+          <button data-page="settings">
+            <span class="nav-icon">⚙</span
+            ><span class="nav-text">Backup & Dados</span>
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          Versão 0.5 · Local-first<br />Seus dados ficam neste navegador.
+        </div>
+      </aside>
+      <main class="main">
+        <div class="topline">
+          <div>
+            <div class="eyebrow" id="eyebrow">CENTRAL DE CONTROLE</div>
+            <h1 class="heading" id="pageTitle">Visão geral</h1>
+          </div>
+          <div class="date" id="today"></div>
+        </div>
+        <section class="page active" id="dashboard">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 18px;
+              gap: 12px;
+              flex-wrap: wrap;
+            "
+          >
+            <div>
+              <h2
+                style="
+                  font: 600 19px &quot;Space Grotesk&quot;;
+                  margin: 0 0 5px;
+                "
+              >
+                Bom dia 👋
+              </h2>
+              <div class="muted" style="font-size: 13px">
+                Um passo de cada vez. Vamos organizar as coisas.
+              </div>
+            </div>
+            <span class="status"
+              ><i class="dot"></i
+              ><span id="modeText">MODO RECUPERAÇÃO</span></span
+            >
+          </div>
+          <div class="cards">
+            <div class="card">
+              <div class="card-head">
+                Saldo registrado <span class="card-icon">💰</span>
+              </div>
+              <div class="value" id="balance">R$ 0,00</div>
+              <div class="sub">Entradas menos saídas registradas</div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                Entradas no mês <span class="card-icon">↗</span>
+              </div>
+              <div class="value green" id="incomeMonth">R$ 0,00</div>
+              <div class="sub">Receitas registradas</div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                Gastos no mês <span class="card-icon">↘</span>
+              </div>
+              <div class="value red" id="expenseMonth">R$ 0,00</div>
+              <div class="sub">Despesas registradas</div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                Contas pendentes <span class="card-icon">▤</span>
+              </div>
+              <div class="value yellow" id="pendingTotal">R$ 0,00</div>
+              <div class="sub" id="pendingCount">0 contas pendentes</div>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="panel">
+              <div class="panel-title">
+                <h2>Movimentação · últimos 6 meses</h2>
+                <span class="pill">Entradas</span>
+              </div>
+              <div class="chart" id="chart"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title">
+                <h2>Meta ativa</h2>
+                <button class="btn btn-secondary" onclick="nav('goals')">
+                  Ver metas
+                </button>
+              </div>
+              <div id="activeGoal"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><h2>Ações rápidas</h2></div>
+            <div class="quick">
+              <button onclick="openTransaction('income')">
+                <span>＋</span><b>Registrar entrada</b></button
+              ><button onclick="openTransaction('expense')">
+                <span>－</span><b>Registrar gasto</b></button
+              ><button onclick="openAccount()">
+                <span>▤</span><b>Nova conta</b></button
+              ><button onclick="openGoal()">
+                <span>◎</span><b>Nova meta</b>
+              </button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <h2>Movimentações recentes</h2>
+              <button class="btn btn-secondary" onclick="nav('finance')">
+                Ver histórico
+              </button>
+            </div>
+            <div class="transactions" id="recentTx"></div>
+          </div>
+        </section>
+        <section class="page" id="finance">
+          <div class="panel">
+            <div class="panel-title">
+              <h2>Movimentações</h2>
+              <button class="btn btn-primary" onclick="openTransaction()">
+                ＋ Registrar
+              </button>
+            </div>
+            <div class="cards" style="margin-bottom: 15px">
+              <div class="card">
+                <div class="card-head">Saldo geral</div>
+                <div class="value" id="finBalance">R$ 0,00</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Entradas</div>
+                <div class="value green" id="finIncome">R$ 0,00</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Saídas</div>
+                <div class="value red" id="finExpense">R$ 0,00</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Este mês</div>
+                <div class="value" id="finMonthNet">R$ 0,00</div>
+              </div>
+            </div>
+            <div style="overflow: auto">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Descrição</th>
+                    <th>Categoria</th>
+                    <th>Data</th>
+                    <th>Tipo</th>
+                    <th style="text-align: right">Valor</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="txTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="deliveries">
+          <div class="panel">
+            <div class="panel-title">
+              <h2>Shopee Entregas</h2>
+              <button class="btn btn-primary" onclick="openDelivery()">
+                ＋ Nova jornada
+              </button>
+            </div>
+            <div class="cards operation-cards">
+              <div class="card">
+                <div class="card-head">Dist&acirc;ncia no per&iacute;odo</div>
+                <div class="value" id="deliveryDistance">0 km</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Pacotes no per&iacute;odo</div>
+                <div class="value" id="deliveryPackages">0</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Horas trabalhadas</div>
+                <div class="value" id="deliveryHours">0h</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Faturamento total</div>
+                <div class="value green" id="deliveryRevenue">R$ 0,00</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Combust&iacute;vel</div>
+                <div class="value red" id="deliveryFuelCost">R$ 0,00</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Alimenta&ccedil;&atilde;o</div>
+                <div class="value red" id="deliveryFoodCost">R$ 0,00</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Gastos totais</div>
+                <div class="value red" id="deliveryTotalCosts">R$ 0,00</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Lucro l&iacute;quido</div>
+                <div class="value green" id="deliveryNetProfit">R$ 0,00</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Lucro por hora</div>
+                <div class="value green" id="deliveryProfitPerHour">
+                  R$ 0,00
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head">Lucro por km</div>
+                <div class="value green" id="deliveryProfitPerKm">R$ 0,00</div>
+              </div>
+            </div>
+            <div class="operation-filters">
+              <input
+                id="deliveryFrom"
+                type="date"
+                onchange="renderDeliveries()"
+              /><input
+                id="deliveryTo"
+                type="date"
+                onchange="renderDeliveries()"
+              /><button
+                class="btn btn-secondary"
+                onclick="clearDeliveryFilters()"
+              >
+                Limpar filtros
+              </button>
+            </div>
+            <div style="overflow: auto">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Hor&aacute;rio</th>
+                    <th>Dist&acirc;ncia</th>
+                    <th>Pacotes</th>
+                    <th>Produtividade</th>
+                    <th>Faturamento</th>
+                    <th>Combust&iacute;vel</th>
+                    <th>Alimenta&ccedil;&atilde;o</th>
+                    <th>Gastos</th>
+                    <th>Lucro l&iacute;quido</th>
+                    <th>Lucro/h</th>
+                    <th>Lucro/km</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="deliveriesList"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="printing">
+          <div class="panel">
+            <div class="panel-title">
+              <h2>Impressão 3D</h2>
+              <button class="btn btn-primary" onclick="openPrintingOrder()">
+                ＋ Novo pedido
+              </button>
+            </div>
+            <div class="cards operation-cards">
+              <div class="card">
+                <div class="card-head">Pedidos no período</div>
+                <div class="value" id="printingOrdersCount">0</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Faturamento</div>
+                <div class="value green" id="printingRevenue">R$ 0,00</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Recebido</div>
+                <div class="value blue" id="printingReceived">R$ 0,00</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Lucro</div>
+                <div class="value green" id="printingProfit">R$ 0,00</div>
+              </div>
+            </div>
+            <div class="operation-filters">
+              <input
+                id="printingFrom"
+                type="date"
+                onchange="renderPrintingOrders()"
+              /><input
+                id="printingTo"
+                type="date"
+                onchange="renderPrintingOrders()"
+              /><select
+                id="printingStatusFilter"
+                onchange="renderPrintingOrders()"
+              >
+                <option value="">Todos os status</option>
+                <option>Orçamento</option>
+                <option>Em produção</option>
+                <option>Pronto</option>
+                <option>Entregue</option>
+                <option>Cancelado</option></select
+              ><button
+                class="btn btn-secondary"
+                onclick="clearPrintingFilters()"
+              >
+                Limpar filtros
+              </button>
+            </div>
+            <div style="overflow: auto">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th>Projeto</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                    <th>Qtd.</th>
+                    <th>Custo total</th>
+                    <th>Faturamento</th>
+                    <th>Lucro</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="printingOrdersList"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="maintenance">
+          <div class="panel">
+            <div class="panel-title">
+              <h2>Manuten&ccedil;&atilde;o de Computadores</h2>
+              <button
+                class="btn btn-primary"
+                onclick="openMaintenanceService()"
+              >
+                ＋ Novo servi&ccedil;o
+              </button>
+            </div>
+            <div class="cards operation-cards">
+              <div class="card">
+                <div class="card-head">Faturamento</div>
+                <div class="value green" id="maintenanceRevenue">R$ 0,00</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Servi&ccedil;os</div>
+                <div class="value" id="maintenanceCount">0</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Valores pendentes</div>
+                <div class="value red" id="maintenancePending">R$ 0,00</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Custos</div>
+                <div class="value red" id="maintenanceCosts">R$ 0,00</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Lucro l&iacute;quido</div>
+                <div class="value green" id="maintenanceProfit">R$ 0,00</div>
+              </div>
+              <div class="card">
+                <div class="card-head">Ticket m&eacute;dio</div>
+                <div class="value" id="maintenanceAverage">R$ 0,00</div>
+              </div>
+            </div>
+            <div class="operation-filters">
+              <input
+                id="maintenanceFrom"
+                type="date"
+                onchange="renderMaintenance()"
+              /><input
+                id="maintenanceTo"
+                type="date"
+                onchange="renderMaintenance()"
+              /><select
+                id="maintenanceStatusFilter"
+                onchange="renderMaintenance()"
+              >
+                <option value="">Todos os status</option>
+                <option value="paid">Pago</option>
+                <option value="pending">Pendente</option></select
+              ><button
+                class="btn btn-secondary"
+                onclick="clearMaintenanceFilters()"
+              >
+                Limpar filtros
+              </button>
+            </div>
+            <div style="overflow: auto">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Cliente</th>
+                    <th>Equipamento</th>
+                    <th>Servi&ccedil;o</th>
+                    <th>Status</th>
+                    <th>Pagamento</th>
+                    <th>Valor</th>
+                    <th>Custos</th>
+                    <th>Lucro</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="maintenanceList"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="accounts">
+          <div class="panel">
+            <div class="panel-title">
+              <h2>Contas e compromissos</h2>
+              <button class="btn btn-primary" onclick="openAccount()">
+                ＋ Nova conta
+              </button>
+            </div>
+            <div id="accountsList"></div>
+          </div>
+        </section>
+        <section class="page" id="habits">
+          <div class="habits-hero">
+            <div>
+              <div class="eyebrow">ROTINA & HÁBITOS</div>
+              <h2>Pequenos passos, todos os dias.</h2>
+              <p id="habitsMotivation">
+                Sua consistência ganha força quando você acompanha o processo.
+              </p>
+            </div>
+            <button class="btn btn-primary" onclick="openHabit()">
+              ＋ Novo hábito
+            </button>
+          </div>
+          <div class="habit-tabs" role="tablist">
+            <button
+              class="active"
+              data-habit-view="today"
+              onclick="setHabitView('today')"
+            >
+              Hoje</button
+            ><button data-habit-view="week" onclick="setHabitView('week')">
+              Semana</button
+            ><button data-habit-view="month" onclick="setHabitView('month')">
+              Mês</button
+            ><button
+              data-habit-view="history"
+              onclick="setHabitView('history')"
+            >
+              Histórico
+            </button>
+          </div>
+          <div id="habitsOverview"></div>
+          <div id="habitsList"></div>
+          <div id="habitsHistory"></div>
+        </section>
+        <section class="page" id="goals">
+          <div class="panel">
+            <div class="panel-title">
+              <h2>Metas financeiras e pessoais</h2>
+              <button class="btn btn-primary" onclick="openGoal()">
+                ＋ Nova meta
+              </button>
+            </div>
+            <div id="goalsList"></div>
+          </div>
+        </section>
+        <section class="page" id="projects">
+          <div class="panel">
+            <div class="panel-title">
+              <h2>Projetos</h2>
+              <button class="btn btn-primary" onclick="openProject()">
+                ＋ Novo projeto
+              </button>
+            </div>
+            <div id="projectsList"></div>
+          </div>
+        </section>
+        <section class="page" id="settings">
+          <div class="panel">
+            <div class="panel-title"><h2>Seus dados</h2></div>
+            <div class="settings-note">
+              🔒 Seus registros são armazenados localmente neste navegador. Eles
+              não são enviados para servidores. Se limpar os dados do navegador
+              ou trocar de computador, poderá perder informações — faça backups
+              regularmente.
+            </div>
+            <div
+              style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0"
+            >
+              <button class="btn btn-primary" onclick="exportBackup()">
+                ↓ Exportar backup</button
+              ><button
+                class="btn btn-secondary"
+                onclick="document.getElementById('importFile').click()"
+              >
+                ↑ Restaurar backup</button
+              ><input
+                type="file"
+                id="importFile"
+                accept="application/json"
+                style="display: none"
+                onchange="importBackup(event)"
+              />
+            </div>
+            <div class="panel" style="background: #111318">
+              <h3 style="font-size: 14px; margin: 0 0 8px">Dados iniciais</h3>
+              <p
+                class="muted"
+                style="font-size: 13px; line-height: 1.6; margin: 0"
+              >
+                Já cadastramos suas despesas conhecidas: MEI (R$ 88), celular
+                das entregas (R$ 94), iCloud (R$ 20) e a última parcela de R$
+                222 para dezembro de 2026. Revise os valores e marque como pagas
+                conforme quitar.
+              </p>
+              <button
+                class="btn btn-secondary"
+                style="margin-top: 12px"
+                onclick="resetDemo()"
+              >
+                Recriar contas iniciais (se ainda não existem)
+              </button>
+            </div>
+            <div class="panel" style="background: #111318">
+              <h3 style="font-size: 14px; margin: 0 0 8px">Armazenamento</h3>
+              <p
+                id="storageInfo"
+                class="muted"
+                style="font-size: 13px; margin: 0"
+              >
+                Verificando…
+              </p>
+            </div>
+            <button class="btn btn-danger" onclick="clearAll()">
+              Apagar todos os dados locais
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div
+      class="modal-back"
+      id="modalBack"
+      onclick="if (event.target === this) closeModal();"
+    >
+      <div class="modal">
+        <div class="modal-head">
+          <h2 id="modalTitle">Novo registro</h2>
+          <button class="close" onclick="closeModal()">×</button>
+        </div>
+        <div id="modalBody"></div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="closeModal()">
+            Cancelar</button
+          ><button class="btn btn-primary" id="modalSave">Salvar</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
